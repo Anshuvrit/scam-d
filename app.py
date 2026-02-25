@@ -1,8 +1,11 @@
 from groq import Groq
 import json
+from dotenv import load_dotenv
 import os
 import pickle
 from flask import Flask, render_template, request, jsonify
+
+load_dotenv()
 
 app = Flask(__name__)
 
