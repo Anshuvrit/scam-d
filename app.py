@@ -13,10 +13,11 @@ app = Flask(__name__)
 app.config["MODEL_PATH"] = os.path.join(app.root_path, "model.pkl")
 app.config["VECTORIZER_PATH"] = os.path.join(app.root_path, "vectorizer.pkl")
 app.config["DEBUG"] = os.getenv("FLASK_DEBUG", "0") == "1"
-app.config["GROQ_API_KEY"] = os.getenv(
-    "GROQ_API_KEY",
-    "***REMOVED***QfTl1PP3bjnZU0oZESOgWGdyb3FYTiiNDtQ23v55jnyO34h8sp1D"
-)
+app.config["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
+
+if not app.config["GROQ_API_KEY"]:
+    raise RuntimeError("GROQ_API_KEY is not set. Please configure it as an environment variable.")
+
 
 # ---------- Load artifacts ----------
 model = None
